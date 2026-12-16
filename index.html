@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tic-tac-toe</title>
+        <link rel="stylesheet" href="index.css">
+    </head>
+    <body>
+        <main class="game-wrapper">
+            <header class="game-header">
+                <h1 class="title">Tic‑Tac‑Toe</h1>
+                <div id="status" aria-live="polite"></div>
+            </header>
+
+            <div class="container" role="grid" aria-label="tic tac toe board">
+                <div class="box" data-item="0"></div>
+                <div class="box" data-item="1"></div>
+                <div class="box" data-item="2"></div>
+                <div class="box" data-item="3"></div>
+                <div class="box" data-item="4"></div>
+                <div class="box" data-item="5"></div>
+                <div class="box" data-item="6"></div>
+                <div class="box" data-item="7"></div>
+                <div class="box" data-item="8"></div>
+            </div>
+
+            <div class="controls">
+                <button id="reset">Reset</button>
+            </div>
+        </main>
+
+        <script src="index.js"></script>
+    </body>
+</html>

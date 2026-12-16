@@ -1,0 +1,108 @@
+:root{
+    --bg-1: #f6f8ff;
+    --bg-2: #e9eefb;
+    --board: #ffffff;
+    --accent: #2d6cdf;
+    --accent-2: #1f52b6;
+    --x-color: #e63946;
+    --o-color: #2a9d8f;
+    --muted: #6b7280;
+}
+
+*{box-sizing:border-box}
+
+body{
+    min-height:100vh;
+    margin:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:18px;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+    color: #0f172a;
+    padding:24px;
+}
+
+.game-wrapper{ display:flex; flex-direction:column; align-items:center; gap:12px; width:100%; max-width:720px }
+.game-header{ display:flex; flex-direction:column; align-items:center; gap:6px }
+.title{ margin:0; font-size:clamp(20px,4.2vw,34px); letter-spacing:1px }
+
+#status{ font-size:clamp(14px,2.2vw,20px); color:var(--muted); text-align:center; min-height:1.2em }
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:repeat(3,1fr);
+    gap:12px;
+    width:min(460px,92vw);
+    aspect-ratio:1/1;
+    background:linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.95));
+    padding:18px;
+    border-radius:18px;
+    box-shadow: 0 14px 40px rgba(16,24,40,0.12), inset 0 1px 0 rgba(255,255,255,0.6);
+    align-content:stretch;
+}
+
+.box{
+    background:var(--board);
+    border-radius:12px;
+    border:1px solid rgba(15,23,42,0.06);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    height:100%;
+    font-weight:800;
+    font-size:clamp(28px,6vw,56px);
+    color:var(--muted);
+    cursor:pointer;
+    user-select:none;
+    transition: box-shadow .12s ease, background-color .12s ease;
+    box-shadow: 0 6px 20px rgba(2,6,23,0.06);
+    backdrop-filter: blur(4px);
+    min-width:0; /* prevent overflow in small screens */
+    line-height:1;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transform: none; /* ensure no scaling */
+}
+
+.box:hover{ box-shadow: 0 18px 36px rgba(2,6,23,0.12) }
+.box.x{ color: var(--x-color) }
+.box.o{ color: var(--o-color) }
+.box.disabled{ pointer-events:none; opacity:0.72 }
+
+/* disable click/focus transform so tiles don't 'zoom' on press */
+.box:active,
+.box:focus{
+    transform: none !important;
+    outline: none;
+}
+
+/* Reset button styling */
+#reset{
+    margin-top:14px;
+    padding:12px 22px;
+    min-width:130px;
+    background: linear-gradient(180deg,var(--accent), var(--accent-2));
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    font-weight:700;
+    letter-spacing:0.6px;
+    box-shadow: 0 10px 30px rgba(45,108,223,0.18);
+    cursor:pointer;
+}
+
+#reset:hover{ transform:translateY(-2px) }
+
+@media (max-width:420px){
+    .container{ gap:8px; padding:8px }
+    .box{ font-size:clamp(22px,8vw,40px) }
+    #reset{ min-width:110px }
+}
+
+/* small utility */
+.muted{ color:var(--muted) }
